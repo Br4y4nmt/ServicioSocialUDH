@@ -150,7 +150,7 @@ function SeguimientoServicioDocente() {
           if (!result.isConfirmed) return;
 
           await axios.patch(
-            `/api/trabajo-social/${trabajoId}/respuesta-carta-termino`,
+            `/api/cartas-termino/${trabajoId}/respuesta-carta-termino`,
             {
               solicitud_termino: 'rechazada'
             },
@@ -194,7 +194,7 @@ function SeguimientoServicioDocente() {
           });
 
           const { data } = await axios.post(
-            `/api/trabajo-social/termino/${trabajoId}/aprobar`,
+            `/api/cartas-termino/termino/${trabajoId}/aprobar`,
             {},
             {
               headers: {
@@ -287,16 +287,15 @@ function SeguimientoServicioDocente() {
             }
           );
 
-        const { data: trabajos } =
-          await axios.get(
-            `/api/trabajo-social/docente/${docente.id_docente}`,
-            {
-              headers: {
-                Authorization:
-                  `Bearer ${token}`
-              }
+      const { data: trabajos } =
+        await axios.get(
+          `/api/docentes/${docente.id_docente}/trabajos-sociales`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
             }
-          );
+          }
+        );
 
         setTrabajosSociales(trabajos);
       } catch (err) {

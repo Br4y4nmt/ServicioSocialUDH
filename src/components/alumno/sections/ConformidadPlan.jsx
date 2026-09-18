@@ -86,8 +86,8 @@ function ConformidadPlan({
   const [motivoRechazo, setMotivoRechazo] = useState('');
   const [corrigiendoPlan, setCorrigiendoPlan] = useState(false);
   const [cargandoMotivo, setCargandoMotivo] = useState(false);
-  const [inicioServicioSocialHabilitado, setInicioServicioSocialHabilitado] = useState(true);
-  const [loadingInicioServicioSocial, setLoadingInicioServicioSocial] = useState(true);
+  const [subidaPlanServicioSocialHabilitada, setSubidaPlanServicioSocialHabilitada] = useState(true);
+  const [loadingSubidaPlanServicioSocial, setLoadingSubidaPlanServicioSocial] = useState(true);
 
   const abrirModalMotivoRechazo = useCallback(async () => {
     if (!trabajoId || !token) return;
@@ -95,7 +95,7 @@ function ConformidadPlan({
     setCargandoMotivo(true);
     try {
       const { data } = await axios.get(
-        `/api/trabajo-social/observacion-conformidad/${trabajoId}`,
+        `/api/plan/${trabajoId}/observacion?contexto=conformidad`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }
@@ -115,13 +115,13 @@ function ConformidadPlan({
     }
   }, [trabajoId, token]);
 
-  useEffect(() => {
-  const fetchEstadoInicioServicioSocial = async () => {
+useEffect(() => {
+  const fetchEstadoSubidaPlanServicioSocial = async () => {
     try {
       if (!token) return;
 
       const { data } = await axios.get(
-        "/api/admin/inicio-servicio-social/alumno",
+        "/api/admin/subida-plan-servicio-social/alumno",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -129,20 +129,20 @@ function ConformidadPlan({
         }
       );
 
-      setInicioServicioSocialHabilitado(
-        !!data.inicio_servicio_social_habilitado
+      setSubidaPlanServicioSocialHabilitada(
+        !!data.subida_plan_servicio_social_habilitada
       );
     } catch (error) {
       console.error(
-        "Error obteniendo estado de inicio de servicio social:",
+        "Error obteniendo estado de subida del plan de servicio social:",
         error
       );
     } finally {
-      setLoadingInicioServicioSocial(false);
+      setLoadingSubidaPlanServicioSocial(false);
     }
   };
 
-  fetchEstadoInicioServicioSocial();
+  fetchEstadoSubidaPlanServicioSocial();
 }, [token]);
 
   return (
@@ -631,12 +631,12 @@ function ConformidadPlan({
      </div>
    )}
 
-   {activeSection === 'conformidad' &&
-  !loadingInicioServicioSocial &&
-  !inicioServicioSocialHabilitado &&
-  !archivoYaEnviado &&
-  estadoConformidad !== 'pendiente' &&
-  estadoConformidad !== 'aceptado' && (
+  {activeSection === 'conformidad' &&
+    !loadingSubidaPlanServicioSocial &&
+    !subidaPlanServicioSocialHabilitada &&
+    !archivoYaEnviado &&
+    estadoConformidad !== 'pendiente' &&
+    estadoConformidad !== 'aceptado' && (
     <div className="solicitar-revision-card">
       <div className="texto-revision-supervisor">
         <p style={{ fontStyle: 'italic', color: '#d32f2f', fontWeight: 500 }}>
@@ -647,8 +647,8 @@ function ConformidadPlan({
     </div>
 )}
 
-   {activeSection === 'conformidad' &&
-  (inicioServicioSocialHabilitado || archivoYaEnviado || estadoConformidad === 'rechazado') &&
+{activeSection === 'conformidad' &&
+  (subidaPlanServicioSocialHabilitada || archivoYaEnviado) &&
   (pdfDescargado || archivoYaEnviado || estadoConformidad === 'rechazado') && (
     
   <div className="solicitar-revision-card">
@@ -745,22 +745,22 @@ function ConformidadPlan({
       setTimeout(() => setEnviandoRevision(false), 1000);
     }
   }}
-  disabled={
-    enviandoRevision ||
-    corrigiendoPlan ||
-    (!inicioServicioSocialHabilitado && !archivoYaEnviado)
-  }
-  style={{
+disabled={
+  enviandoRevision ||
+  corrigiendoPlan ||
+  (!subidaPlanServicioSocialHabilitada && !archivoYaEnviado)
+}
+style={{
   opacity:
     enviandoRevision ||
     corrigiendoPlan ||
-    (!inicioServicioSocialHabilitado && !archivoYaEnviado)
+    (!subidaPlanServicioSocialHabilitada && !archivoYaEnviado)
       ? 0.6
       : 1,
   cursor:
     enviandoRevision ||
     corrigiendoPlan ||
-    (!inicioServicioSocialHabilitado && !archivoYaEnviado)
+    (!subidaPlanServicioSocialHabilitada && !archivoYaEnviado)
       ? 'not-allowed'
       : 'pointer'
 }}

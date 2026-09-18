@@ -39,56 +39,60 @@ function RevisionPlanSocial() {
     setCollapsed(prev => !prev);
   };
 
-  useEffect(() => {
-    if (!token) {
-      console.error('Falta el token');
-      setLoading(false);
-      return;
-    }
+useEffect(() => {
+  if (!token) {
+    console.error('Falta el token');
+    setLoading(false);
+    return;
+  }
 
-    const usuarioId = localStorage.getItem('id_usuario');
-    if (!usuarioId) {
-      console.error('Falta el ID del usuario');
-      setLoading(false);
-      return;
-    }
+  const usuarioId = localStorage.getItem('id_usuario');
 
-    setLoading(true);
+  if (!usuarioId) {
+    console.error('Falta el ID del usuario');
+    setLoading(false);
+    return;
+  }
 
-    axios.get(`/api/docentes/usuario/${usuarioId}`, {
-      headers: { Authorization: `Bearer ${token}` }
+  setLoading(true);
+
+  axios
+    .get(`/api/docentes/usuario/${usuarioId}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     })
-      .then(response => {
-        const docenteId = response.data.id_docente;
+    .then((response) => {
+      const docenteId = response.data.id_docente;
 
-        axios.get(`/api/trabajo-social/docente/${docenteId}/nuevo`, {
-          headers: { Authorization: `Bearer ${token}` }
-        })
-          .then(res => {
-            setTrabajosSociales(res.data);
-          })
-          .catch(error => {
-            console.error('Error al obtener los trabajos sociales:', error);
-            Swal.fire({
-              icon: 'error',
-              title: 'Error al obtener trabajos sociales',
-              text: 'No se pudieron cargar los trabajos sociales del docente.',
-            });
-          })
-          .finally(() => {
-            setLoading(false);
-          });
-      })
-      .catch(error => {
-        console.error('Error al obtener los datos del docente:', error);
-        Swal.fire({
-          icon: 'error',
-          title: 'Error al obtener datos del docente',
-          text: 'No se pudo obtener la información del docente.',
-        });
-        setLoading(false);
+      return axios.get(
+        `/api/docentes/${docenteId}/trabajos-sociales?estado=activos`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+    })
+    .then((response) => {
+      setTrabajosSociales(response.data);
+    })
+    .catch((error) => {
+      console.error(
+        'Error al obtener los trabajos sociales:',
+        error
+      );
+
+      Swal.fire({
+        icon: 'error',
+        title: 'Error al obtener trabajos sociales',
+        text: 'No se pudieron cargar los trabajos sociales del docente.',
       });
-  }, [token]);
+    })
+    .finally(() => {
+      setLoading(false);
+    });
+}, [token]);
 
   const trabajosFiltrados = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();

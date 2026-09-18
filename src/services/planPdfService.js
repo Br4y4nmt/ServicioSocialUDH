@@ -150,7 +150,7 @@ export async function generarPlanServicioSocialPDF(
     const formData = crearPlanFormData(datos);
 
     const response = await axios.post(
-      '/api/trabajo-social/plan/previsualizar',
+      '/api/plan/previsualizar',
       formData,
       {
         headers: {
@@ -203,7 +203,7 @@ export async function guardarPlanServicioSocialPDF(
     const formData = crearPlanFormData(datos);
 
     const response = await axios.post(
-      '/api/trabajo-social/plan/guardar',
+      '/api/plan/guardar',
       formData,
       {
         headers: {

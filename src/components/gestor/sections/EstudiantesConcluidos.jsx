@@ -39,7 +39,7 @@ function EstudiantesConcluidos({
       setError(null);
 
       try {
-        const res = await axios.get('/api/trabajo-social/estudiantes-finalizados', {
+        const res = await axios.get('/api/estudiantes/finalizados', {
           headers: { Authorization: `Bearer ${token}` },
         });
 

@@ -113,29 +113,52 @@ function PerfilAlumno() {
 
 useEffect(() => {
   const fetchPerfilPorUsuario = async () => {
-    const id_usuario = localStorage.getItem('id_usuario');
-    if (!id_usuario) return;
+    const usuario_id =
+      localStorage.getItem('id_usuario');
+
+    if (!usuario_id) return;
 
     try {
-      const res = await axios.get(`/api/estudiantes/usuario/${id_usuario}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      const res = await axios.get(
+        `/api/estudiantes/usuario/${usuario_id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
 
       const data = res.data;
-     setPerfil({
-      nombre_completo: data.nombre_estudiante,
-      dni: data.dni,
-      correo: data.email,
-      celular: data.celular || '',
-      facultad: data.facultad?.nombre_facultad || '',
-      programa: data.programa?.nombre_programa || '',
-      codigo: data.codigo,
-    });
-     
-  setSedeSeleccionada(data.sede || '');
-  setModalidadSeleccionada(data.modalidad || '');
+
+      setPerfil({
+        nombre_completo:
+          data.nombre_estudiante,
+        dni:
+          data.dni,
+        correo:
+          data.email,
+        celular:
+          data.celular || '',
+        facultad:
+          data.facultad?.nombre_facultad || '',
+        programa:
+          data.programa?.nombre_programa || '',
+        codigo:
+          data.codigo
+      });
+
+      setSedeSeleccionada(
+        data.sede || ''
+      );
+
+      setModalidadSeleccionada(
+        data.modalidad || ''
+      );
     } catch (error) {
-      console.error('Error al obtener perfil por usuario:', error);
+      console.error(
+        'Error al obtener perfil por usuario:',
+        error
+      );
     }
   };
 

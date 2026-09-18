@@ -177,7 +177,7 @@ export function useDashboardAlumno() {
 
     const fetchDatosEstudiante = async () => {
       try {
-        const res = await axios.get(`/api/estudiantes/datos/usuario/${usuario_id}`, {
+        const res = await axios.get(`/api/estudiantes/usuario/${usuario_id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const estudiante = res.data;
@@ -433,7 +433,7 @@ const handleCorregirPlan = useCallback(async () => {
 
   try {
     await axios.patch(
-      `/api/trabajo-social/${trabajoId}/corregir-plan`,
+      `/api/plan/${trabajoId}/corregir`,
       {},
       { headers: { Authorization: `Bearer ${token}` } }
     );
@@ -716,7 +716,7 @@ const handleGenerarPDF = useCallback(async () => {
 
     try {
       await axios.patch(
-        `/api/trabajo-social/${trabajoId}/solicitar-carta-termino`,
+        `/api/cartas-termino/${trabajoId}/solicitar-carta-termino`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );

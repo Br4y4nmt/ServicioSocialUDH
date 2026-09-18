@@ -46,7 +46,7 @@ export default function SolicitudesInformesFinales() {
     try {
       setLoading(true);
 
-      const { data } = await axios.get('/api/trabajo-social/informes-finales', {
+      const { data } = await axios.get('/api/informes-finales/docente', {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -103,7 +103,7 @@ export default function SolicitudesInformesFinales() {
         }
 
         await axios.patch(
-          `/api/trabajo-social/estado/${id}`,
+          `/api/informes-finales/estado/${id}`,
           body,
           { headers: { Authorization: `Bearer ${token}` } }
         );

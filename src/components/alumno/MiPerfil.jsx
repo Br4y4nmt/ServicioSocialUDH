@@ -35,40 +35,64 @@ function MiPerfil() {
 
   const toggleSidebar = () => setCollapsed(prev => !prev);
 
-  useEffect(() => {
-    setNombre(localStorage.getItem('nombre_usuario') || 'NOMBRE DEL ALUMNO');
+useEffect(() => {
+  setNombre(
+    localStorage.getItem('nombre_usuario') ||
+    'NOMBRE DEL ALUMNO'
+  );
 
-    const usuario_id = localStorage.getItem('id_usuario');
-    if (!usuario_id) return;
+  const usuario_id =
+    localStorage.getItem('id_usuario');
 
-    const fetchPerfil = async () => {
-      try {
-        const res = await axios.get(`/api/estudiantes/usuario/${usuario_id}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+  if (!usuario_id) return;
 
-        const data = res.data;
+  const fetchPerfil = async () => {
+    try {
+      const res = await axios.get(
+        `/api/estudiantes/usuario/${usuario_id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
 
-        setPerfil({
-          nombre_completo: data.nombre_estudiante,
-          dni: data.dni,
-          correo: data.email,
-          celular: data.celular || '',
-          facultad: data.facultad?.nombre_facultad || '',
-          programa: data.programa?.nombre_programa || '',
-          codigo: data.codigo,
-          sede: data.sede || '',
-          modalidad: data.modalidad || '' 
-        });
+      const data = res.data;
 
-        setCelularOriginal(data.celular || '');
-      } catch (error) {
-        console.error('Error al obtener perfil:', error);
-      }
-    };
+      setPerfil({
+        nombre_completo:
+          data.nombre_estudiante,
+        dni:
+          data.dni,
+        correo:
+          data.email,
+        celular:
+          data.celular || '',
+        facultad:
+          data.facultad?.nombre_facultad || '',
+        programa:
+          data.programa?.nombre_programa || '',
+        codigo:
+          data.codigo,
+        sede:
+          data.sede || '',
+        modalidad:
+          data.modalidad || ''
+      });
 
-    fetchPerfil();
-  }, [token]);
+      setCelularOriginal(
+        data.celular || ''
+      );
+    } catch (error) {
+      console.error(
+        'Error al obtener perfil:',
+        error
+      );
+    }
+  };
+
+  fetchPerfil();
+}, [token]);
 
   const handleGuardar = async () => {
     if (perfil.celular === celularOriginal) {
@@ -87,7 +111,7 @@ function MiPerfil() {
     try {
       const usuario_id = localStorage.getItem('id_usuario');
       await axios.put(
-        `/api/estudiantes/actualizar-celular-perfil/${usuario_id}`,
+        `/api/estudiantes/actualizar-celular/${usuario_id}`,
         { celular: perfil.celular },
         {
           headers: { Authorization: `Bearer ${token}` }

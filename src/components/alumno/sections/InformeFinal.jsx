@@ -144,7 +144,7 @@ export default function InformeFinal({
       form.append("archivo", file, file.name || "informe_final.pdf");
       form.append("trabajo_id", trabajo_id);
 
-      await axios.post("/api/trabajo-social/guardar-informe-final", form, {
+      await axios.post("/api/informes-finales/guardar", form, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -204,7 +204,7 @@ useEffect(() => {
     setCargandoMotivo(true);
     try {
       const { data } = await axios.get(
-        `/api/trabajo-social/motivo-rechazo-informe/${planSeleccionado.id}`,
+         `/api/informes-finales/${planSeleccionado.id}/motivo-rechazo`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setMotivoRechazo(data.motivo || 'No se encontró el motivo.');

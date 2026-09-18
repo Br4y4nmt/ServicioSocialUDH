@@ -72,7 +72,7 @@ export function useDashboardDocente() {
         .then(response => {
           const docenteId = response.data.id_docente;
 
-          axios.get(`/api/trabajo-social/docente/${docenteId}`, {
+            axios.get(`/api/docentes/${docenteId}/trabajos-sociales`, {
               headers: { Authorization: `Bearer ${token}` }
             })
               .then(res => {
@@ -153,7 +153,7 @@ const handleCambiarEstado = useCallback(
     try {
       if (nuevoEstadoParam === 'aceptado') {
         await axios.post(
-          `/api/trabajo-social/designacion/${trabajo.id}/aceptar`,
+          `/api/cartas-aceptacion/designacion/${trabajo.id}/aceptar`,
           {},
           {
             headers: {

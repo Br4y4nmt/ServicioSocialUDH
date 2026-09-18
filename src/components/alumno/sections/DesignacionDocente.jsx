@@ -73,7 +73,7 @@ const abrirModalMotivoRechazo = useCallback(async () => {
 
   try {
     const { data } = await axios.get(
-      `/api/trabajo-social/motivo-rechazo/${trabajoId}`,
+      `/api/plan/${trabajoId}/observacion?contexto=rechazo`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

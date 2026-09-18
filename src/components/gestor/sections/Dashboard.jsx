@@ -48,6 +48,8 @@ function Dasborasd() {
   const [topLineasAccion, setTopLineasAccion] = useState([]);
   const [inicioServicioSocialHabilitado, setInicioServicioSocialHabilitado] = useState(true);
   const [loadingInicioServicioSocial, setLoadingInicioServicioSocial] = useState(false);
+  const [subidaPlanServicioSocialHabilitada, setSubidaPlanServicioSocialHabilitada] = useState(true);
+  const [loadingSubidaPlanServicioSocial, setLoadingSubidaPlanServicioSocial] = useState(false);
   const [registroHabilitado, setRegistroHabilitado] = useState(true);
   const [loadingRegistro, setLoadingRegistro] = useState(false);
   const totalEstudiantesProgramas = porPrograma.reduce(
@@ -310,6 +312,22 @@ const fetchEstadoInicioServicioSocial = useCallback(async () => {
   }
 }, [token]);
 
+const fetchEstadoSubidaPlanServicioSocial = useCallback(async () => {
+  try {
+    if (!token) return;
+
+    const res = await axios.get("/api/admin/subida-plan-servicio-social", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    setSubidaPlanServicioSocialHabilitada(
+      !!res.data.subida_plan_servicio_social_habilitada
+    );
+  } catch (error) {
+    console.error("Error obteniendo estado de subida del plan de servicio social:", error);
+  }
+}, [token]);
+
 const toggleRegistro = async () => {
   if (!token) return;
 
@@ -402,9 +420,66 @@ const toggleInicioServicioSocial = async () => {
   }
 };
 
+const toggleSubidaPlanServicioSocial = async () => {
+  if (!token) return;
+
+  const action = subidaPlanServicioSocialHabilitada ? "deshabilitar" : "habilitar";
+
+  const result = await alertconfirmacion({
+    title: `¿Estás seguro de ${action} la subida del plan de servicio social?`,
+    text: subidaPlanServicioSocialHabilitada
+      ? "Esto impedirá que los alumnos puedan subir su plan de servicio social."
+      : "Esto permitirá que los alumnos puedan subir su plan de servicio social.",
+    icon: "warning",
+    confirmButtonText: subidaPlanServicioSocialHabilitada
+      ? "Sí, deshabilitar"
+      : "Sí, habilitar",
+    cancelButtonText: "Cancelar",
+  });
+
+  if (!result.isConfirmed) return;
+
+  try {
+    setLoadingSubidaPlanServicioSocial(true);
+
+    const nuevoValor = subidaPlanServicioSocialHabilitada ? 0 : 1;
+
+    const res = await axios.put(
+      "/api/admin/subida-plan-servicio-social",
+      { subida_plan_servicio_social_habilitada: nuevoValor },
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+
+    setSubidaPlanServicioSocialHabilitada(
+      !!res.data.subida_plan_servicio_social_habilitada
+    );
+
+    showTopSuccessToast(
+      nuevoValor === 1
+        ? "Subida del plan de servicio social habilitada correctamente"
+        : "Subida del plan de servicio social deshabilitada correctamente"
+    );
+  } catch (error) {
+    console.error(
+      "Error actualizando subida del plan de servicio social:",
+      error
+    );
+
+    showTopErrorToast(
+      "No se pudo actualizar el estado de la subida del plan de servicio social"
+    );
+  } finally {
+    setLoadingSubidaPlanServicioSocial(false);
+  }
+};
+
 useEffect(() => {
   fetchEstadoRegistro();
 }, [fetchEstadoRegistro]);
+
+useEffect(() => {
+  fetchEstadoSubidaPlanServicioSocial();
+}, [fetchEstadoSubidaPlanServicioSocial]);
 
 useEffect(() => {
   fetchEstadoInicioServicioSocial();
@@ -908,6 +983,64 @@ return (
       </span>
 
       {loadingInicioServicioSocial && (
+        <span className="config-loading">Actualizando…</span>
+      )}
+    </div>
+  </Paper>
+</Grid>
+<Grid xs={12} sx={{ width: "100%" }}>
+  <Paper elevation={3} className="config-card">
+    <div className="config-card-top">
+      <div className="config-card-titlewrap">
+        <div className="config-card-icon">
+          <FinalReportIcon />
+        </div>
+
+        <div>
+          <Typography className="config-card-title">
+            Subida del plan de servicio social
+          </Typography>
+          <Typography className="config-card-subtitle">
+            Controla si los alumnos pueden subir su plan de servicio social
+          </Typography>
+        </div>
+      </div>
+
+      <div className="config-card-actions">
+        <span
+          className={
+            subidaPlanServicioSocialHabilitada
+              ? "config-chip chip-on"
+              : "config-chip chip-off"
+          }
+        >
+          {subidaPlanServicioSocialHabilitada
+            ? "HABILITADO"
+            : "DESHABILITADO"}
+        </span>
+
+        <Switch
+          checked={subidaPlanServicioSocialHabilitada}
+          onChange={toggleSubidaPlanServicioSocial}
+          disabled={loadingSubidaPlanServicioSocial}
+        />
+      </div>
+    </div>
+
+    <div className="config-card-bottom">
+      <span
+        className={
+          subidaPlanServicioSocialHabilitada
+            ? "config-status status-on"
+            : "config-status status-off"
+        }
+      >
+        {subidaPlanServicioSocialHabilitada
+          ? "Actualmente los alumnos pueden subir su plan de servicio social."
+          : "Subida desactivada: los alumnos no podrán subir su plan de servicio social."}
+      </span>
+
+      {loadingSubidaPlanServicioSocial && (
         <span className="config-loading">Actualizando…</span>
       )}
     </div>

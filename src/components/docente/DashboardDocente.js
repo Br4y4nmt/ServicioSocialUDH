@@ -251,7 +251,7 @@ const FilaTrabajo = memo(function FilaTrabajo({
             label="Ver"
             onClick={() =>
               window.open(
-                `${process.env.REACT_APP_API_URL}/api/trabajo-social/documentos-trabajo/${trabajo.id}`,
+                `${process.env.REACT_APP_API_URL}/api/cartas-aceptacion/documentos-trabajo/${trabajo.id}`,
                 "_blank"
               )
             }

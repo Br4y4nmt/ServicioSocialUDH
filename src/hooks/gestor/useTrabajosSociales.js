@@ -68,7 +68,7 @@ export default function useTrabajosSociales(token) {
 
     try {
       const res = await axios.get(
-        '/api/trabajo-social/vencidos-sin-evidencia',
+        '/api/cronograma/vencidos-sin-evidencia',
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -417,7 +417,7 @@ export default function useTrabajosSociales(token) {
 
       try {
         await axios.delete(
-          `/api/trabajo-social/${trabajoId}/integrantes/${integranteId}`,
+          `/api/integrantes/${trabajoId}/${integranteId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`

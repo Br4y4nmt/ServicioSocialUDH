@@ -13,7 +13,7 @@ export default function useInformesFinales(token) {
     try {
       setCargandoInformes(true);
       const res = await axios.get(
-        '/api/trabajo-social/informes-finales-nuevo',
+        '/api/informes-finales/aprobados',
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -35,7 +35,7 @@ export default function useInformesFinales(token) {
 
       try {
         await axios.post(
-          `/api/trabajo-social/informe/${id}/certificado-final`,
+          `/api/certificados-final/informe/${id}/certificado-final`,
           {},
           {
             headers: { Authorization: `Bearer ${token}` },

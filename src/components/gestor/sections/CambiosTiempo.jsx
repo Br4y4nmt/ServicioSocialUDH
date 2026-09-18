@@ -102,7 +102,7 @@ function CambiosTiempo() {
       setEditando(null);
 
       const res = await axios.get(
-        `/api/trabajo-social/fecha-fin-primero/${id_estudiante}`,
+        `/api/cronograma/fecha-fin-primero/${id_estudiante}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -148,7 +148,7 @@ function CambiosTiempo() {
       setGuardando(true);
 
       const res = await axios.put(
-        `/api/trabajo-social/actualizar-fecha/${id}`,
+         `/api/cronograma/${id}/fecha-fin-primero`,
         { fecha_fin_primero: nuevaFecha },
         {
           headers: { Authorization: `Bearer ${token}` },

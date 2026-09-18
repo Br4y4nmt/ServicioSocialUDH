@@ -33,9 +33,12 @@ function CambioAsesor() {
       setCargando(true);
       setErrorMensaje("");
 
-      const res = await axios.get(`/api/trabajo-social/cambio-asesor/detalle`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await axios.get(
+        `/api/docentes/asesorias`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
 
       const data =
         Array.isArray(res.data)
@@ -91,7 +94,7 @@ function CambioAsesor() {
       setGuardando(true);
 
       const res = await axios.put(
-        `/api/trabajo-social/cambio-asesor/${trabajoSeleccionado.id}`,
+         `/api/docentes/asesorias/${trabajoSeleccionado.id}`,
         { nuevo_docente_id: asesorSeleccionado },
         { headers: { Authorization: `Bearer ${token}` } }
       );
