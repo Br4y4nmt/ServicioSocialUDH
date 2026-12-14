@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import './LandingPage.css';
+import Snowfall from './Snowfall';
 
 import MenuIcon from '../../hooks/componentes/Icons/MenuIcon';
 import PhoneIcon from '../../hooks/componentes/Icons/PhoneIcon';
@@ -539,6 +540,7 @@ function LandingPage() {
 
 	return (
 		<div className="landing-page">
+			<Snowfall />
 			<header className={`landing-header ${scrolled ? 'landing-header--scrolled' : ''}`} id="inicio">
 			<nav className="landing-header-nav">
 				<div className="landing-header-row">

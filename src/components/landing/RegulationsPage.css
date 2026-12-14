@@ -34,9 +34,9 @@
 .udh-reg-bar a:hover { color: #08776e; }
 
 .udh-reg-content {
-	width: min(780px, calc(100% - 2rem));
+	width: min(1120px, calc(100% - 2rem));
 	margin: auto;
-	padding: clamp(3rem, 10vh, 7rem) 0;
+	padding: clamp(2rem, 5vh, 4rem) 0;
 }
 
 .udh-reg-content h1 {
@@ -49,92 +49,126 @@
 
 .udh-reg-content p {
 	margin: 1rem 0 2.25rem;
-	max-width: 56ch;
+	max-width: 70ch;
 	color: #52647a;
 	line-height: 1.7;
 	font-size: 1.05rem;
 }
 
-.udh-reg-content ul {
-	padding: 0;
+.udh-reg-readers {
 	display: grid;
-	gap: 1rem;
-	list-style: none;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
 }
 
-.udh-reg-content li {
+.udh-reg-reader:not([hidden]) {
 	display: grid;
-	grid-template-columns: auto 1fr auto;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: auto 1fr;
 	align-items: center;
-	gap: 1.25rem;
-	padding: clamp(1rem, 3vw, 1.75rem);
 	background: white;
-	border: 1px solid #e1e9ed;
-	border-radius: 8px;
-	box-shadow: 0 8px 24px #0f2f5408;
+	border: 1px solid #dfe7ec;
+	border-radius: 9px;
+	box-shadow: 0 10px 28px #0f2f540c;
+	overflow: hidden;
 }
 
-.udh-reg-file {
-	position: relative;
-	display: grid;
-	place-items: center;
-	width: 54px;
-	height: 58px;
-	background: #faefed;
-	color: #ac4135;
-	border-radius: 6px;
-}
-
-.udh-reg-file span {
-	position: absolute;
-	top: 27px;
-	font-size: .6rem;
-	font-weight: 700;
-}
-
-.udh-reg-content h2 {
+.udh-reg-reader h2 {
+	display: flex;
+	align-items: center;
+	gap: .8rem;
+	padding: 1.1rem;
 	margin: 0;
 	color: #0f2f54;
-	font-size: clamp(1rem, 2vw, 1.2rem);
+	font-size: 1.04rem;
 	font-weight: 600;
 	line-height: 1.4;
 	letter-spacing: -.02em;
+	min-height: 82px;
+	box-sizing: border-box;
 }
 
-.udh-reg-content a {
-	background: #08776e;
-	color: white;
-	padding: .8rem 1.15rem;
-	border-radius: 6px;
-	white-space: nowrap;
-}
-
-.udh-reg-content a:hover { background: #0f2f54; }
-.udh-reg-content a svg { transform: rotate(-45deg); }
-.udh-reg-status { color: #586a7e; font-size: .9rem; }
-.udh-reg-content [role="alert"] {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: .7rem;
-	padding: 1rem;
-	background: #f6f4ef;
-	border-radius: 6px;
-	font-size: .92rem;
-}
-
-.udh-reg-content button {
-	border: none;
-	background: transparent;
-	color: #08776e;
+.udh-reg-reader h2 span {
+	background: #faefed;
+	color: #ac4135;
+	padding: .65rem .5rem;
+	font-size: .72rem;
+	letter-spacing: .04em;
 	font-weight: 700;
-	text-decoration: underline;
+	border-radius: 5px;
+}
+
+.udh-reg-tools {
+	display: flex;
+	gap: .45rem;
+	padding-right: 1rem;
+}
+
+.udh-reg-tools :is(a, button) {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	background: #eef7f5;
+	color: #08776e;
+	border: 0;
+	border-radius: 6px;
 	cursor: pointer;
 }
 
-@media (max-width: 580px) {
-	.udh-reg-content li { grid-template-columns: auto 1fr; gap: .85rem; }
-	.udh-reg-content li > :nth-child(3) { grid-column: 2; justify-self: start; }
-	.udh-reg-bar a { font-size: .83rem; }
+.udh-reg-tools :is(a, button):hover { background: #08776e; color: white; }
+.udh-reg-tools svg {
+	width: 19px;
+	height: 19px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.udh-reg-reader iframe {
+	grid-column: 1 / -1;
+	width: 100%;
+	height: clamp(390px, 56vh, 600px);
+	display: block;
+	background: #edf1f4;
+	border: none;
+}
+
+.udh-reg-message {
+	grid-column: 1 / -1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+	padding: 2rem 1rem;
+	background: #eef2f5;
+	color: #52647a;
+	font-size: .95rem;
+}
+
+.udh-reg-message button {
+	border: none;
+	background: none;
+	color: #08776e;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+.udh-reg-reader:has([aria-pressed="true"]) { grid-column: 1 / -1; }
+.udh-reg-reader:has([aria-pressed="true"]) iframe { height: 78vh; }
+
+@media (max-width: 940px) {
+	.udh-reg-readers { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+	.udh-reg-bar img { width: 104px; }
+	.udh-reg-bar a { font-size: .82rem; }
+	.udh-reg-reader h2 { font-size: .94rem; padding: .9rem; }
+	.udh-reg-reader h2 span { display: none; }
+	.udh-reg-tools { padding-right: .65rem; }
 }
