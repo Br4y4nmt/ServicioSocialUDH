@@ -18,6 +18,7 @@ import MiPerfil from './components/alumno/MiPerfil';
 import Dasborasd from "./components/gestor/sections/Dashboard";
 import PerfilAlumno from './components/alumno/PerfilAlumno';
 import LandingPage from './components/landing/LandingPage';
+import Snowfall from './components/Snowfall/Snowfall';
 import RegulationsPage from './components/landing/RegulationsPage';
 import './App.css';
 
@@ -25,6 +26,7 @@ function App() {
   return (
     <UserProvider>
     <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Snowfall />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/reglamento" element={<RegulationsPage />} />

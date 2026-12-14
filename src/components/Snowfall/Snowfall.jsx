@@ -22,7 +22,7 @@ function Snowfall() {
 	const [flakes] = useState(createFlakes);
 
 	return (
-		<div className="landing-snow" aria-hidden="true">
+		<div className="app-snow" aria-hidden="true">
 			{flakes.map((style, index) => <span key={index} style={style} />)}
 		</div>
 	);

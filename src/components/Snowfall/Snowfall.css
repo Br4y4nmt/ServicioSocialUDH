@@ -1,4 +1,4 @@
-.landing-snow {
+.app-snow {
 	position: fixed;
 	inset: 0;
 	z-index: 39;
@@ -7,20 +7,20 @@
 	user-select: none;
 }
 
-.landing-snow span {
+.app-snow span {
 	position: absolute;
 	top: -18px;
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background: #d6efff;
-	animation: landing-snow-fall linear infinite;
+	animation: app-snow-fall linear infinite;
 }
 
-.landing-snow span:nth-child(3n + 1) {
+.app-snow span:nth-child(3n + 1) {
 	background: url('./snowflake.svg') center / contain no-repeat;
 }
 
-@keyframes landing-snow-fall {
+@keyframes app-snow-fall {
 	0% { transform: translate3d(0, 0, 0); }
 	25% { transform: translate3d(var(--drift), calc(25vh + 9px), 0) rotate(45deg); }
 	50% { transform: translate3d(0, calc(50vh + 18px), 0) rotate(90deg); }
@@ -29,9 +29,9 @@
 }
 
 @media (max-width: 768px) {
-	.landing-snow span:nth-child(n + 34) { display: none; }
+	.app-snow span:nth-child(n + 34) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce), print {
-	.landing-snow { display: none; }
+	.app-snow { display: none; }
 }
