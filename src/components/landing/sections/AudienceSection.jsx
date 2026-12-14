@@ -1,74 +1,34 @@
 import React from 'react';
-import ArrowRightIcon from '../../../hooks/componentes/Icons/ArrowRightIcon';
-import AnimatedSection from '../AnimatedSection';
+import './AudienceSection.css';
 
 function AudienceSection({ audienceItems, renderAudienceIcon }) {
 	return (
-		<AnimatedSection>
-			<section className="landing-benefits" style={{ padding: '6rem 0 7rem' }}>
-			<div className="landing-audience-bg-shape top" aria-hidden="true" />
-			<div className="landing-audience-bg-shape bottom" aria-hidden="true" />
-
-			<div className="landing-audience-container">
-				<div className="landing-audience-heading">
-					<h2 className="landing-hero-title" style={{ fontSize: '37px' }}>¿Para quien es esta plataforma?</h2>
-					<p className="landing-hero-description-a" style={{ marginTop: '16px', fontSize: '16px' }}>
-						Disenada para toda la comunidad universitaria
-					</p>
+		<section className="ssu-audience" aria-labelledby="audience-title">
+			<div className="ssu-audience-inner">
+				<div className="ssu-audience-heading">
+					<div>
+						<div className="landing-program-label">Comunidad universitaria</div>
+						<h2 id="audience-title">¿Para quién es esta plataforma?</h2>
+					</div>
+					
 				</div>
-
-				<div className="landing-audience-grid">
-					{audienceItems.map((item) => (
-						<article className={`landing-audience-card landing-audience-card-${item.variant}`} key={item.title}>
-							<div className="landing-audience-card-shell">
-								<div className="landing-audience-face landing-audience-face-front">
-									<img src={item.image} alt={item.title} className="landing-audience-image" />
-									<div className="landing-audience-overlay" />
-									<div className="landing-audience-front-content">
-										<div className="landing-audience-front-header">
-											<div className="landing-audience-icon" aria-hidden="true">
-												{renderAudienceIcon(item.icon)}
-											</div>
-											<h3 className="landing-audience-card-title">{item.title}</h3>
-										</div>
-										<p className="landing-audience-front-description">{item.shortDescription}</p>
-									</div>
-									<div className="landing-audience-arrow" aria-hidden="true">
-										<ArrowRightIcon />
-									</div>
-								</div>
-
-								<div className="landing-audience-face landing-audience-face-back">
-									<h3 className="landing-audience-card-title back">{item.title}</h3>
-									<p className="landing-audience-card-description">{item.description}</p>
-
-									<ul className="landing-audience-points">
-										{item.points.map((point) => (
-											<li key={point}>
-												<span className="landing-audience-point-dot" aria-hidden="true" />
-												<span>{point}</span>
-											</li>
-										))}
-									</ul>
-
-									<button type="button" className="landing-audience-info-btn">
-										Mas información
-										<ArrowRightIcon />
-									</button>
-								</div>
-
-								<div className="landing-audience-frame" aria-hidden="true" />
+				<div className="ssu-profiles">
+					{audienceItems.map(({ title, image, icon, description, points }) => (
+						<article key={icon}>
+							<img src={image} alt="" width="1024" height="508" loading="lazy" />
+							<div className="ssu-profile-body">
+								<span className="ssu-profile-icon" aria-hidden="true">{renderAudienceIcon(icon)}</span>
+								<h3>{title}</h3>
+								<p>{description}</p>
+								<ul>
+									{points.map(point => <li key={point}>{point}</li>)}
+								</ul>
 							</div>
 						</article>
 					))}
 				</div>
-
-				<div className="landing-hero-description-a" style={{ marginTop: '45px', fontSize: '16px', textAlign: 'center' }}>
-					<p>Unete a cientos de usuarios que ya estan utilizando la plataforma</p>
-				</div>
 			</div>
-			</section>
-		</AnimatedSection>
+		</section>
 	);
 }
 

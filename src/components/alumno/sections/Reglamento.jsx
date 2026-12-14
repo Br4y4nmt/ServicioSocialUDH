@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { obtenerUrlDocumento } from '../../../utils/documentosOficiales';
 import './Reglamento.css';
 import { useUser } from '../../../UserContext';
 import VerBoton from '../../../hooks/componentes/VerBoton';
@@ -41,10 +42,6 @@ function Reglamento() {
 
     obtenerDocumentos();
   }, [token]);
-
-  const obtenerUrlDocumento = (rutaArchivo) => {
-    return `${process.env.REACT_APP_API_URL}${rutaArchivo}`;
-  };
 
   const formatearFecha = (fecha) => {
     if (!fecha) return '-';

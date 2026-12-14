@@ -1,93 +1,81 @@
-import React, { useEffect } from 'react';
-import ReactDOM from 'react-dom';
-import '../landing/LandingPage.css';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import ArrowRightIcon from '../../hooks/componentes/Icons/ArrowRightIcon';
+import './GalleryModal.css';
 
-function GalleryModal({ open, onClose, item }) {
-  useEffect(() => {
-    function handleKey(e) {
-      if (e.key === 'Escape') onClose();
-    }
-    if (open) document.addEventListener('keydown', handleKey);
-    const previousBodyOverflow = document.body.style.overflow;
-    if (open) document.body.style.overflow = 'hidden';
+function GalleryModal({ items, initialIndex, onClose }) {
+	const dialog = useRef(null);
+	const content = useRef(null);
+	const [index, setIndex] = useState(initialIndex);
+	const item = items[index];
 
-    return () => {
-      document.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = previousBodyOverflow || '';
-    };  
-  }, [open, onClose]);
+	useLayoutEffect(() => {
+		const modal = dialog.current;
+		const overflow = document.body.style.overflow;
+		modal.showModal();
+		document.body.style.overflow = 'hidden';
+		return () => {
+			modal.close();
+			document.body.style.overflow = overflow;
+		};
+	}, []);
 
-  if (!open || !item) return null;
+	function move(step) {
+		setIndex(current => (current + step + items.length) % items.length);
+		content.current.scrollTop = 0;
+	}
 
-  const modalNode = (
-    <div className="gallery-modal-overlay" onMouseDown={onClose}>
-      <div className="gallery-modal-content" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <button className="gallery-modal-close" onClick={onClose} aria-label="Cerrar">
-          ×
-        </button>
+	function handleKeys(event) {
+		if (event.key === 'ArrowLeft') move(-1);
+		if (event.key === 'ArrowRight') move(1);
+	}
 
-        <div className="gallery-modal-body">
-          <div className="gallery-modal-image-wrapper">
-            <img src={item.image} alt={item.alt} className="gallery-modal-image" />
-            <div className="gallery-modal-image-overlay" aria-hidden="true" />
-            {item.badge && <span className="gallery-modal-badge">{item.badge}</span>}
-          </div>
-          <div className="gallery-modal-info">
-            
-            <h3 className="gallery-modal-title">{item.title}</h3>
-            <div className="gallery-modal-title-underline" aria-hidden="true" />
-
-            
-
-            {/* show paragraph description first (if any) */}
-            {item.description && typeof item.description === 'string' && (
-              <p className="landing-hero-description-a" style={{ marginTop: '12px', fontSize: '17px', color: '#64748b' }}>
-                {item.description}
-              </p>
-            )}
-
-            {Array.isArray(item.bullets) && item.bullets.length > 0 ? (
-              <ul className="gallery-modal-list">
-                {item.bullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            ) : /* backward compatibility: if description is an array, render it as bullets */ Array.isArray(item.description) ? (
-              <ul className="gallery-modal-list">
-                {item.description.map((d, i) => (
-                  <li  key={i}>{d}</li>
-                ))}
-              </ul>
-            ) : null}
-            {((Array.isArray(item.bullets) && item.bullets.length > 0) || Array.isArray(item.description)) && (
-              <div className="gallery-modal-separator" aria-hidden="true" />
-            )}
-            {/* stats (if any) - placed below bullets */}
-            {Array.isArray(item.stats) && item.stats.length > 0 && (
-              <div className="gallery-stats">
-                {item.stats.map((s, idx) => (
-                  <div className="gallery-stat" key={idx}>
-                    <div className="gallery-stat-value">{s.value}</div>
-                    <div className="landing-hero-description-a" style={{ color: '#0F2F54', fontSize: '20px', fontWeight: 600 }}>{s.label}</div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
-  try {
-    return ReactDOM.createPortal(modalNode, document.body);
-  } catch (err) {
-    // Fallback: render inline if portal fails (useful during SSR or build edge cases)
-    // eslint-disable-next-line no-console
-    console.warn('Portal failed, rendering modal inline', err);
-    return modalNode;
-  }
+	return (
+		<dialog className="gallery-dialog" ref={dialog} aria-labelledby="gallery-activity-title"
+			onCancel={onClose} onKeyDown={handleKeys}
+			onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+			<div className="gallery-dialog-layout">
+				<button type="button" className="gallery-dialog-close" onClick={onClose} aria-label="Cerrar galería">
+					<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+						<path d="M6 6l12 12M18 6 6 18" />
+					</svg>
+				</button>
+				<div className="gallery-dialog-scroll" ref={content}>
+					<div className="gallery-dialog-photo">
+						<img key={item.image} src={item.image} alt={item.alt} />
+					</div>
+					<div className="gallery-dialog-copy" aria-live="polite" aria-atomic="true">
+						<div className="landing-program-label">{item.badge}</div>
+						<h3 id="gallery-activity-title">{item.title}</h3>
+						<p>{item.description}</p>
+						<h4>Actividades principales</h4>
+						<ul>
+							{item.bullets.map(point => (
+								<li key={point}>
+									<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+										<circle cx="10" cy="10" r="10" fill="#e3f6f1" />
+										<path d="m6 10 3 3 5-6" stroke="#08776e" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+									</svg>
+									{point}
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+				<div className="gallery-dialog-controls">
+					<span>{String(index + 1).padStart(2, '0')} de {String(items.length).padStart(2, '0')}</span>
+					<div className="gallery-dialog-track" aria-hidden="true">
+						<div style={{ width: ((index + 1) / items.length) * 100 + '%' }} />
+					</div>
+					<button type="button" aria-label="Actividad anterior" onClick={() => move(-1)}>
+						<ArrowRightIcon width={20} height={20} />
+					</button>
+					<button type="button" aria-label="Actividad siguiente" onClick={() => move(1)}>
+						<ArrowRightIcon width={20} height={20} />
+					</button>
+				</div>
+			</div>
+		</dialog>
+	);
 }
 
 export default GalleryModal;

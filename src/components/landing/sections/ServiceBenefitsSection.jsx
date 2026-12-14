@@ -1,36 +1,53 @@
-import React from 'react';
-import AnimatedSection from '../AnimatedSection';
+import React, { useState } from 'react';
 
 function ServiceBenefitsSection({ serviceBenefitsItems, renderServiceBenefitsIcon }) {
-	return (
-		<AnimatedSection>
-			<section className="landing-benefits" id="beneficios" style={{ padding: '6rem 0 7rem' }}>
-			<div className="landing-service-benefits-container">
-				<div className="landing-service-benefits-heading">
-					<h2 className="landing-hero-title" style={{ fontSize: '37px' }}>Beneficios del Servicio</h2>
-					<p className="landing-hero-description-a" style={{ fontSize: '16px' }}>
-						El Servicio Social Universitario genera beneficios para distintos actores de la comunidad universitaria y del entorno social, consolidando una experiencia formativa, participativa y de impacto.
-					</p>
-				</div>
+	const [selected, setSelected] = useState(serviceBenefitsItems[0].id);
+	const [expanded, setExpanded] = useState(true);
 
-				<div className="landing-service-benefits-grid">
-					{serviceBenefitsItems.map((item) => (
-						<article className="landing-service-benefit-card" key={item.title}>
-							<div className="landing-service-benefit-content">
-								<div className="landing-service-benefit-icon" aria-hidden="true">
-									{renderServiceBenefitsIcon(item.icon)}
-								</div>
-								<div>
-									<h3 className="landing-service-benefit-title">{item.title}</h3>
-									<p className="landing-hero-description-a" style={{ marginTop: '10px', fontSize: '0.98rem' }}>{item.description}</p>
-								</div>
-							</div>
-						</article>
+	function toggle(id) {
+		setExpanded(id !== selected || !expanded);
+		setSelected(id);
+	}
+
+	return (
+		<section className="landing-benefit-showcase" id="beneficios" aria-labelledby="benefits-title">
+			<div className="benefit-layout">
+				<div>
+					<div className="landing-program-label">Beneficios</div>
+					<h2 id="benefits-title">¿A quién beneficia?</h2>
+				</div>
+				<p className="benefit-intro">
+					El servicio social reúne a estudiantes, docentes y vecinos en proyectos que fortalecen el aprendizaje y el bienestar de la comunidad.
+				</p>
+				<div className="benefit-photos">
+					{serviceBenefitsItems.map(({ id, alt }) => (
+						<img key={id} src={`/images/beneficios-${id}.jpg`} alt={alt} aria-hidden={selected !== id} />
 					))}
 				</div>
+				<div className="benefit-accordion">
+					{serviceBenefitsItems.map(({ id, title, icon, description, points }) => {
+						const open = selected === id && expanded;
+						return (
+							<div className="benefit-entry" key={id}>
+								<h3>
+									<button type="button" aria-expanded={open} aria-controls={`benefit-${id}`} onClick={() => toggle(id)}>
+										<span aria-hidden="true">{renderServiceBenefitsIcon(icon)}</span>
+										{title}
+										<span className="benefit-toggle" aria-hidden="true" />
+									</button>
+								</h3>
+								<div className="benefit-panel" id={`benefit-${id}`} aria-hidden={!open}>
+									<div>
+										<p>{description}</p>
+										<ul>{points.map(point => <li key={point}>{point}</li>)}</ul>
+									</div>
+								</div>
+							</div>
+						);
+					})}
+				</div>
 			</div>
-			</section>
-		</AnimatedSection>
+		</section>
 	);
 }
 

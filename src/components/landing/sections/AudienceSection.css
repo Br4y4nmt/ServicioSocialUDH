@@ -1,0 +1,148 @@
+.ssu-audience {
+	background: #fff;
+	padding: clamp(3rem, 6vw, 5rem) 0;
+	color: #0f2f54;
+}
+
+.ssu-audience-inner {
+	width: min(1200px, calc(100% - 2rem));
+	margin: auto;
+}
+
+.ssu-audience-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 2rem;
+	margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.ssu-audience-heading h2 {
+	color: #0f2f54;
+	margin: 0;
+	max-width: 22ch;
+	font-size: clamp(2rem, 3.8vw, 3.15rem);
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -.045em;
+	text-wrap: balance;
+}
+
+.ssu-audience-heading p {
+	max-width: 28rem;
+	margin: 0;
+	font-size: 1.08rem;
+	line-height: 1.65;
+	color: #52647a;
+}
+
+.ssu-profiles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.ssu-profiles article {
+	display: flex;
+	flex-direction: column;
+	background: white;
+	border: 1px solid #e5ebf0;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 10px 30px #0f2f540a;
+}
+
+.ssu-profiles img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1.9;
+	object-fit: cover;
+}
+
+.ssu-profile-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 0 clamp(1.2rem, 2vw, 1.75rem) 1.75rem;
+}
+
+.ssu-profile-icon {
+	display: grid;
+	place-items: center;
+	position: relative;
+	box-sizing: border-box;
+	width: 54px;
+	height: 54px;
+	margin: -27px 0 1rem;
+	border: 4px solid white;
+	border-radius: 10px;
+	background: #08776e;
+	color: white;
+}
+
+.ssu-profiles article:nth-child(2) .ssu-profile-icon { background: #0f2f54; }
+.ssu-profiles article:nth-child(3) .ssu-profile-icon { background: #665b49; }
+.ssu-profile-icon svg { width: 24px; height: 24px; }
+
+.ssu-profile-body h3 {
+	margin: 0;
+	color: #0f2f54;
+	font-size: clamp(1.25rem, 1.85vw, 1.5rem);
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -.03em;
+}
+
+.ssu-profile-body p {
+	margin: .7rem 0 1.3rem;
+	line-height: 1.6;
+	color: #52647a;
+}
+
+.ssu-profile-body ul {
+	display: grid;
+	gap: .7rem;
+	align-self: stretch;
+	margin: auto 0 0;
+	padding: 1.25rem 0 0;
+	border-top: 1px solid #e5ebf0;
+	list-style: none;
+	font-size: .92rem;
+	line-height: 1.5;
+	color: #344960;
+}
+
+.ssu-profile-body li {
+	display: flex;
+	align-items: baseline;
+	gap: .65rem;
+}
+
+.ssu-profile-body li::before {
+	content: '';
+	flex: 0 0 9px;
+	height: 5px;
+	border-bottom: 2px solid #108475;
+	border-left: 2px solid #108475;
+	transform: translateY(-3px) rotate(-45deg);
+}
+
+@media (max-width: 950px) {
+	.ssu-audience-inner { max-width: 740px; }
+	.ssu-audience-heading { flex-direction: column; align-items: flex-start; gap: 1rem; }
+	.ssu-audience-heading p { max-width: 38rem; font-size: 1rem; }
+	.ssu-profiles { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 681px) and (max-width: 950px) {
+	.ssu-profiles article { flex-direction: row; }
+	.ssu-profiles img { width: 42%; aspect-ratio: auto; object-position: center; }
+	.ssu-profile-icon { margin: 0 0 .75rem; width: 40px; height: 40px; border: 0; }
+	.ssu-profile-body { padding: 1.25rem; }
+}
+
+@media (max-width: 680px) {
+	.ssu-audience-inner { max-width: 480px; }
+}

@@ -11,14 +11,11 @@ import FacebookIcon from '../../hooks/componentes/Icons/FacebookIcon';
 import InstagramIcon from '../../hooks/componentes/Icons/InstagramIcon';
 import TwitterIcon from '../../hooks/componentes/Icons/TwitterIcon';
 import UsersIcon from '../../hooks/componentes/Icons/UsersIcon';
-import DashboardIcon from "../../hooks/componentes/Icons/DashboardIcon";
 import SocialServiceIcon  from "../../hooks/componentes/Icons/SocialServiceIcon";
 import SupervisorCheckIcon from '../../hooks/componentes/Icons/SupervisorCheckIcon';
 import AcademicManagementIcon from '../../hooks/componentes/Icons/AcademicManagementIcon';
 import FacultyIcon from '../../hooks/componentes/Icons/FacultyIcon';
-import FinalReportIcon  from "../../hooks/componentes/Icons/FinalReportIcon";
 import TrackingCheckIcon from '../../hooks/componentes/Icons/TrackingCheckIcon';
-import JusticeIcon from '../../hooks/componentes/Icons/JusticeIcon';
 import ImpersonateIcon from '../../hooks/componentes/Icons/ImpersonateIcon';
 import useInView from './hooks/useInView';
 import PageSkeleton from '../loaders/PageSkeleton';
@@ -70,65 +67,55 @@ const navLinks = [
 	{ href: '#contacto-info', label: 'Contacto' }
 ];
 		
-const benefitsItems = [
-	{
-    title: 'Beneficios del programa',
-    description: [
-      'Formación integral',
-      'Impacto social',
-      'Experiencia práctica',
-      'Responsabilidad ciudadana'
-    ]
-  },
-	{
-		title: 'Ventajas de la plataforma digital',
-		description: [
-			'Gestión en línea',
-			'Seguimiento en tiempo real',
-			'Certificados digitales',
-			'Soporte institucional'
-		]
-	}
-
-];
-
 const importanceItems = [
 	{
-		title: 'Impacto Social',
-		description: 'Contribuyes al bienestar de tu comunidad mediante acciones que generan cambios reales y sostenibles',
+		title: 'Impacto social',
+		description: 'Ayudas a mejorar la vida de tu comunidad con proyectos que responden a necesidades locales.',
 		icon: 'heart'
 	},
 	{
-		title: 'Formacion Profesional',
-		description: 'Aplicas tus conocimientos en escenarios reales y desarrollas habilidades clave para tu futuro laboral',
+		title: 'Formación profesional',
+		description: 'Pones en práctica lo aprendido y desarrollas habilidades para tu futuro laboral.',
 		icon: 'book'
 	},
 	{
 		title: 'Compromiso ciudadano',
-		description: 'Fortaleces valores de responsabilidad, empatía y participación activa con la sociedad',
+		description: 'Aprendes a escuchar, a trabajar en equipo y a asumir responsabilidades con tu comunidad.',
 		icon: 'users'
 	}
 ];
 
 const serviceBenefitsItems = [
 	{
+		id: 'estudiantes',
 		title: 'Para estudiantes',
-		description: 'Fortalece la formacion integral, promueve la participacion activa y permite aplicar conocimientos en contextos reales.',
+		description: 'Aplica lo aprendido en tu carrera mientras colaboras en proyectos de tu comunidad.',
+		points: ['Experiencia práctica', 'Trabajo en equipo', 'Compromiso social'],
+		alt: 'Dos estudiantes llevan libros a una escuela.',
 		icon: 'users'
 	},
 	{
+		id: 'docentes',
 		title: 'Para docentes y supervisores',
-		description: 'Favorece el acompanamiento de procesos formativos con impacto social y facilita el seguimiento de actividades desarrolladas.',
+		description: 'Acompaña a los estudiantes y evalúa cómo aplican sus conocimientos en cada actividad.',
+		points: ['Seguimiento de avances', 'Revisión de evidencias', 'Orientación personalizada'],
+		alt: 'Una docente revisa el plan de trabajo con dos estudiantes.',
 		icon: 'book'
 	},
 	{
+		id: 'universidad',
 		title: 'Para la universidad',
-		description: 'Refuerza la proyeccion social institucional y visibiliza el compromiso de la Universidad de Huanuco con su comunidad.',
+		description: 'La UDH conecta la formación académica con las necesidades de la región.',
+		points: ['Proyección social', 'Vínculos con organizaciones locales', 'Participación universitaria'],
+		alt: 'Grupo de estudiantes en un campus universitario.',
 		icon: 'award'
 	},
 	{
+		id: 'comunidad',
 		title: 'Para la comunidad',
-		description: 'Contribuye al desarrollo de acciones concretas en educacion, salud, ambiente, inclusion y otras areas de intervencion.',
+		description: 'Los vecinos trabajan junto a los estudiantes en iniciativas que responden a sus prioridades.',
+		points: ['Apoyo educativo', 'Promoción de la salud', 'Cuidado del ambiente'],
+		alt: 'Una vecina y un estudiante sostienen un semillero en un huerto.',
 		icon: 'heart'
 	}
 ];
@@ -136,182 +123,152 @@ const serviceBenefitsItems = [
 const processSteps = [
 	{
 		number: '01',
+		label: 'Infórmate',
 		title: 'Conoce el servicio social universitario',
-		description: 'Infórmate sobre objetivos, requisitos y beneficios del programa'
+		description: 'Revisa los objetivos del programa y los requisitos de tu carrera. Explora las líneas de acción para identificar dónde te gustaría colaborar.',
+		image: '/images/servicio-social-udh.jpg'
 	},
 	{
 		number: '02',
+		label: 'Accede',
 		title: 'Ingresa a la plataforma',
-		description: 'Accede al portal oficial con tus datos institucionales y completa tu perfil de usuario'
+		description: 'Usa tus datos institucionales para iniciar sesión. Completa tu perfil y verifica que tus datos de contacto estén actualizados.',
+		image: '/images/servicio-social-alfabetizacion-digital.jpg'
 	},
 	{
 		number: '03',
+		label: 'Regístrate',
 		title: 'Registra tu participación',
-		description: 'Completa tu solicitud y selecciona el área correspondiente a tu interés y perfil académico'
+		description: 'Elige un área relacionada con tu carrera y tus intereses. Completa la solicitud y revisa los datos antes de enviarla.',
+		image: '/images/servicio-social-salud-bienestar.jpg'
 	},
 	{
 		number: '04',
+		label: 'Participa',
 		title: 'Desarrolla tus actividades',
-		description: 'Realiza tu servicio con seguimiento y acompañamiento institucional '
+		description: 'Sigue el plan de trabajo con el acompañamiento de tu supervisor. Registra tus actividades y guarda las evidencias de cada jornada.',
+		image: '/images/servicio-social-huerto.jpg'
 	},
 	{
 		number: '05',
+		label: 'Presenta',
 		title: 'Presenta tus evidencias',
-		description: 'Carga tus documentos e informe final para la validación del proceso'
+		description: 'Organiza las evidencias de tus actividades y prepara el informe final. Sube los documentos a la plataforma para que puedan revisarlos.',
+		image: '/images/servicio-social-regularizacion-escolar.jpg'
 	},
 	{
 		number: '06',
+		label: 'Certifícate',
 		title: 'Obtén tu certificación',
-		description: 'Recibe tu certificado digital al culminar satisfactoriamente tu servicio social universitario'
+		description: 'Consulta el estado de tu informe y tus evidencias. Una vez aprobados, revisa tu constancia digital en la plataforma.',
+		image: '/images/servicio-social-adultos-mayores.jpg'
 	}
 ];
 
 const actionLineItems = [
 	{
-		title: 'Educacion y cultura',
-		description: 'Promocion del aprendizaje, arte y desarrollo cultural comunitario',
-		icon: 'book'
+		title: 'Educación y cultura',
+		description: 'Organiza sesiones de refuerzo escolar, círculos de lectura o talleres de arte con la comunidad.'
 	},
 	{
 		title: 'Salud y bienestar',
-		description: 'Acciones preventivas y de apoyo para mejorar la calidad de vida',
-		icon: 'heart'
+		description: 'Participa en campañas de prevención y talleres sobre alimentación y hábitos saludables.'
 	},
 	{
 		title: 'Desarrollo comunitario',
-		description: 'Fortalecimiento de organizaciones y proyectos de impacto local',
-		icon: 'users'
+		description: 'Trabaja con organizaciones vecinales para identificar necesidades y diseñar proyectos locales.'
 	},
 	{
 		title: 'Derechos humanos y equidad',
-		description: 'Iniciativas para la inclusion, igualdad y respeto de derechos',
-		icon: 'justice'
+		description: 'Organiza encuentros sobre igualdad de oportunidades, inclusión y derechos de las personas mayores.'
 	},
 	{
-		title: 'Innovacion y tecnologia',
-		description: 'Soluciones tecnologicas para necesidades sociales y educativas',
-		icon: 'computer'
+		title: 'Innovación y tecnología',
+		description: 'Enseña a usar herramientas digitales o desarrolla recursos educativos para escuelas y organizaciones.'
 	},
 	{
 		title: 'Medio ambiente y sustentabilidad',
-		description: 'Proyectos de conservacion ambiental y uso responsable de recursos',
-		icon: 'leaf'
+		description: 'Crea huertos comunitarios, impulsa campañas de reciclaje o participa en jornadas de reforestación.'
 	}
 ];
 
 const galleryItems = [
 	{
 		image: '/images/galeria1.webp',
-		alt: 'Servicio Comunitario',
-		badge: 'Ayuda Social',
-		title: 'Servicio Comunitario',
+		alt: 'Jornada de atención odontológica en una escuela',
+		badge: 'Ayuda social',
+		title: 'Servicio comunitario',
 		description: 'Brindamos atención y apoyo en salud y bienestar a comunidades vulnerables, promoviendo la prevención y el cuidado integral.',
 		bullets: [
 			'Atención y apoyo en salud y bienestar a comunidades vulnerables',
 			'Promoción de la prevención y el cuidado integral',
 			'Acompañamiento y fortalecimiento comunitario',
 			'Participación activa en jornadas de ayuda social'
-		],
-		stats: [
-			{
-				label: 'Trabajos sociales activos',
-				value: 100
-			}
 		]
 	},
 	{
 		image: '/images/galeria3.webp',
-		alt: 'Apoyo a Adultos Mayores',
-		badge: 'Bienestar Social',
-		title: 'Apoyo a Adultos Mayores',
+		alt: 'Encuentro comunitario con adultos mayores',
+		badge: 'Bienestar social',
+		title: 'Apoyo a adultos mayores',
 		description: 'Acompañamos a adultos mayores mediante actividades recreativas, asistencia básica y fortalecimiento de su bienestar emocional.',
 		bullets: [
 			'Acompañamiento en actividades recreativas y sociales',
 			'Asistencia básica en necesidades cotidianas',
 			'Fomento del bienestar emocional y la compañía',
 			'Promoción de la inclusión y el respeto generacional'
-		],
-		stats: [
-			{
-				label: 'Trabajos sociales activos',
-				value: 100
-			}
 		]
 	},
 	{
 		image: '/images/galeria2.webp',
-		alt: 'Educacion Infantil',
-		badge: 'Ensenanza',
-		title: 'Educacion Infantil',
+		alt: 'Estudiante acompañando a escolares en el aula',
+		badge: 'Enseñanza',
+		title: 'Educación infantil',
 		description: 'Desarrollamos actividades educativas para niños, reforzando el aprendizaje y promoviendo valores desde temprana edad.',
 		bullets: [
 			'Refuerzo del aprendizaje en áreas básicas',
 			'Promoción de valores y habilidades sociales',
 			'Actividades lúdicas y educativas dinámicas',
 			'Estimulación del desarrollo cognitivo y creativo'
-		],
-		stats: [
-			{
-				label: 'Trabajos sociales activos',
-				value: 100
-			}
 		]
 	},
 	{
 		image: '/images/galeria5.webp',
-		alt: 'Trabajo en Equipo',
-		badge: 'Colaboracion',
-		title: 'Trabajo en Equipo',
+		alt: 'Estudiantes con sus credenciales de servicio social',
+		badge: 'Colaboración',
+		title: 'Trabajo en equipo',
 		description: 'Fomentamos el trabajo colaborativo entre estudiantes, fortaleciendo habilidades de liderazgo y comunicación.',
 		bullets: [
 			'Desarrollo de habilidades de liderazgo',
 			'Fortalecimiento de la comunicación efectiva',
 			'Fomento de la cooperación y el respeto mutuo',
 			'Resolución conjunta de problemas y retos'
-		],
-		stats: [
-			{
-				label: 'Trabajos sociales activos',
-				value: 100
-			}
 		]
 	},
 	{
 		image: '/images/galeria4.webp',
-		alt: 'Conservacion Ambiental',
-		badge: 'Medio Ambiente',
-		title: 'Conservacion Ambiental',
+		alt: 'Grupo de estudiantes durante una jornada ambiental',
+		badge: 'Medio ambiente',
+		title: 'Conservación ambiental',
 		description: 'Realizamos campañas de limpieza y concientización ambiental para proteger nuestros recursos naturales.',
 		bullets: [
 			'Organización de campañas de limpieza comunitaria',
 			'Promoción de la conciencia ambiental',
 			'Protección de recursos naturales locales',
 			'Fomento de prácticas sostenibles y ecológicas'
-		],
-		stats: [
-			{
-				label: 'Trabajos sociales activos',
-				value: 100
-			}
 		]
 	},
 	{
 		image: '/images/galeria6.webp',
-		alt: 'Actividades Grupales',
-		badge: 'Integracion',
-		title: 'Actividades Grupales',
+		alt: 'Participantes reunidos frente a un centro educativo',
+		badge: 'Integración',
+		title: 'Actividades grupales',
 		description: 'Organizamos actividades comunitarias que fortalecen la integración social y el sentido de pertenencia.',
 		bullets: [
 			'Organización de eventos comunitarios',
 			'Fomento de la integración social',
 			'Fortalecimiento del sentido de pertenencia',
 			'Promoción de la participación activa grupal'
-		],
-		stats: [
-			{
-				label: 'Trabajos sociales activos',
-				value: 100
-			}
 		]
 	}
 ];
@@ -322,48 +279,29 @@ const indicatorsDefault = [
 	{ value: '300+', label: 'Certificaciones' },
 
 ];
-
-	const audienceItems = [
+const audienceItems = [
 	{
 		title: 'Estudiantes',
-		shortDescription: 'Cumple con tu servicio social y avanza hacia tu graduación',
-		description: 'Participa en proyectos con impacto social, gestiona tus actividades y completa tu servicio social de forma sencilla',
 		icon: 'graduation',
-		variant: 'accent',
-		image: 'https://images.unsplash.com/photo-1758270705657-f28eec1a5694?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-		points: [
-		'Registro rápido y sencillo',
-		'Seguimiento de tu progreso en tiempo real',
-		'Certificación digital al finalizar'
-		]
+		image: '/images/perfil-estudiantes.jpg',
+		description: 'Organiza tu servicio social desde la inscripción hasta la constancia final.',
+		points: ['Registra tu participación', 'Consulta el avance de tus actividades', 'Obtén tu constancia digital']
 	},
 	{
 		title: 'Supervisores',
-		shortDescription: 'Acompaña y valida el proceso de tus estudiantes',
-		description: 'Realiza el seguimiento del desempeño de los estudiantes y valida sus actividades de manera ágil y organizada',
 		icon: 'teacher',
-		variant: 'primary',
-		image: 'https://images.unsplash.com/photo-1758270704925-fa59d93119c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-		points: [
-		'Seguimiento del avance de estudiantes',
-		'Validación de actividades en línea',
-		'Generación de reportes de progreso'
-		]
+		image: '/images/perfil-supervisores.jpg',
+		description: 'Acompaña a tus estudiantes y revisa su desempeño en cada etapa.',
+		points: ['Consulta el avance de cada estudiante', 'Valida las actividades en línea', 'Genera reportes de progreso']
 	},
 	{
 		title: 'Personal administrativo',
-		shortDescription: 'Gestiona y supervisa el programa de servicio social',
-		description: 'Administra el programa de manera integral, con control de procesos, participantes y documentación',
 		icon: 'building',
-		variant: 'mixed',
-		image: 'https://images.unsplash.com/photo-1758691737644-ef8be18256c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-		points: [
-		'Gestión integral del servicio social',
-		'Monitoreo de indicadores del programa',
-		'Organización y control documental'
-		]
+		image: '/images/perfil-administracion.jpg',
+		description: 'Coordina el programa y reúne la información de los participantes.',
+		points: ['Gestiona los procesos del programa', 'Monitorea los indicadores', 'Organiza y controla la documentación']
 	}
-	];
+];
 
 const smartDocFeatures = [
 	{
@@ -425,37 +363,6 @@ function ImportanceIcon({ icon }) {
 
 	return (
 		<UsersIcon />
-	);
-}
-
-function ActionLineIcon({ icon }) {
-	if (icon === 'leaf') {
-		return (
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-				<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-				<path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-			</svg>
-		);
-	}
-
-	if (icon === 'book') {
-		return <FinalReportIcon size={24} color="currentColor" />;
-	}
-
-	if (icon === 'users') {
-		return <UsersIcon />;
-	}
-
-	if (icon === 'computer') {
-		return <DashboardIcon size={24} color="currentColor" />;
-	}
-
-	if (icon === 'justice') {
-		return <JusticeIcon size={24} color="currentColor" />;
-	}
-
-	return (
-		<SocialServiceIcon size={24} color="currentColor" icon="heart" />
 	);
 }
 
@@ -722,7 +629,7 @@ function LandingPage() {
 				<div ref={programRef} style={{ minHeight: '1px' }}>
 					{showProgram ? (
 						<Suspense fallback={lazyFallback}>
-							<ProgramSection benefitsItems={benefitsItems} />
+							<ProgramSection />
 						</Suspense>
 					) : null}
 				</div>
@@ -749,7 +656,7 @@ function LandingPage() {
 					) : null}
 				</div>
 
-				<div ref={processRef} style={{ minHeight: '1px' }}>
+				<div id="proceso" ref={processRef} style={{ minHeight: '1px' }}>
 					{showProcess ? (
 						<Suspense fallback={lazyFallback}>
 							<ProcessSection processSteps={processSteps} />
@@ -760,10 +667,7 @@ function LandingPage() {
 				<div ref={actionLinesRef} style={{ minHeight: '1px' }}>
 					{showActionLines ? (
 						<Suspense fallback={lazyFallback}>
-							<ActionLinesSection
-								actionLineItems={actionLineItems}
-								renderActionLineIcon={(icon) => <ActionLineIcon icon={icon} />}
-							/>
+							<ActionLinesSection actionLineItems={actionLineItems} />
 						</Suspense>
 					) : null}
 				</div>
@@ -875,7 +779,7 @@ function LandingPage() {
 								<li><a href="#proceso">Guia de Usuario</a></li>
 								<li><a href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
 								<li><a href="https://serviciosocial.udh.edu.pe/">Tutoriales</a></li>
-								<li><a href="https://serviciosocial.udh.edu.pe/">Reglamento</a></li>
+								<li><Link to="/reglamento">Reglamento</Link></li>
 								<li><a href="https://wa.me/51956224252?text=Hola%20necesito%20soporte%20tecnico%20para%20la%20plataforma%20servicio%20social%20UDH" target="_blank" rel="noopener noreferrer">Soporte Tecnico</a></li>
 							</ul>
 						</div>

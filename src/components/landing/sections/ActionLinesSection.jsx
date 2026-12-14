@@ -1,36 +1,27 @@
 import React from 'react';
-import AnimatedSection from '../AnimatedSection';
+import './ActionLinesSection.css';
 
-function ActionLinesSection({ actionLineItems, renderActionLineIcon }) {
+function ActionLinesSection({ actionLineItems }) {
 	return (
-		<AnimatedSection>
-			<section className="landing-benefits " id="lineas-accion">
-			<div className="landing-service-benefits-container">
-				<div className="landing-service-benefits-heading">
-					<h2 className="landing-hero-title" style={{ fontSize: '37px' }}>Lineas de accion</h2>
-					<p className="landing-hero-description-a" style={{ marginTop: '12px', fontSize: '16px' }}>
-						El Servicio Social Universitario articula sus intervenciones a través de diversas líneas de acción que responden a necesidades formativas, sociales y comunitarias.
-					</p>
+		<section className="ssu-lines" id="lineas-accion" aria-labelledby="lines-title">
+			<div className="ssu-lines-inner">
+				<div className="ssu-lines-header">
+					<div>
+						<div className="landing-program-label">Áreas de participación</div>
+						<h2 id="lines-title">Líneas de acción</h2>
+					</div>
+					<p>Conoce las seis áreas del servicio social y descubre cómo aportar a tu comunidad desde tu carrera.</p>
 				</div>
-
-				<div className="landing-service-benefits-grid">
-					{actionLineItems.map((item) => (
-						<article className="landing-service-benefit-card" key={item.title}>
-							<div className="landing-service-benefit-content">
-								<div className="landing-service-benefit-icon" aria-hidden="true">
-									{renderActionLineIcon(item.icon)}
-								</div>
-								<div>
-									<h3 className="landing-service-benefit-title">{item.title}</h3>
-									<p className="landing-hero-description-a" style={{ marginTop: '10px', fontSize: '0.98rem' }}>{item.description}</p>
-								</div>
-							</div>
-						</article>
+				<ol className="ssu-lines-list">
+					{actionLineItems.map(({ title, description }) => (
+						<li key={title}>
+							<h3>{title}</h3>
+							<p>{description}</p>
+						</li>
 					))}
-				</div>
+				</ol>
 			</div>
-			</section>
-		</AnimatedSection>
+		</section>
 	);
 }
 

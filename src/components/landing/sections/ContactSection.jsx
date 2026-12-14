@@ -5,9 +5,8 @@ import Swal from 'sweetalert2';
 import PhoneIcon from '../../../hooks/componentes/Icons/PhoneIcon';
 import MapPinIcon from '../../../hooks/componentes/Icons/MapPinIcon';
 import MailIcon from '../../../hooks/componentes/Icons/MailIcon';
-import AnimatedSection from '../AnimatedSection';
-
-
+import ArrowRightIcon from '../../../hooks/componentes/Icons/ArrowRightIcon';
+import './ContactSection.css';
 
 export const alertSuccess = (title, text, opts = {}) => {
 	return Swal.fire({
@@ -61,7 +60,7 @@ function ContactSection() {
 				formData
 			);
 
-				alertSuccess('Mensaje enviado', res.data.message);
+			alertSuccess('Mensaje enviado', res.data.message);
 
 			setFormData({
 				nombre_completo: '',
@@ -70,264 +69,71 @@ function ContactSection() {
 				mensaje: ''
 			});
 
-			} catch (err) {
-				alertError('Error', 'No se pudo enviar el mensaje. Intente nuevamente.');
+		} catch (err) {
+			alertError('Error', 'No se pudo enviar el mensaje. Intente nuevamente.');
 		} finally {
 			setLoading(false);
 		}
 	};
 
 	return (
-		<AnimatedSection>
-			<section className="landing-importance" id="contacto-info">
-				<div className="landing-contact-container">
-					<div className="landing-contact-grid">
-
-						{/* INFORMACIÓN */}
-						<div className="landing-contact-copy">
-							<div className="landing-contact-heading">
-								<h2
-									className="landing-hero-title"
-									style={{ fontSize: '35px' }}
-								>
-									Contáctanos
-								</h2>
-
-								<p
-									className="landing-hero-description-a"
-									style={{
-										fontSize: '16px',
-										marginTop: '10px'
-									}}
-								>
-									¿Tienes dudas o necesitas asistencia?
-									Estamos aquí para ayudarte.
-								</p>
-							</div>
-
-							<div className="landing-contact-info-list">
-
-								<div className="landing-contact-info-item">
-									<div
-										className="landing-smart-docs-feature-icon"
-										aria-hidden="true"
-									>
-										<MailIcon />
-									</div>
-
-									<div>
-										<div
-											className="landing-service-benefit-title"
-											style={{ fontSize: '1rem' }}
-										>
-											Correo electrónico
-										</div>
-
-										<span
-											className="landing-contact-info-link"
-										>
-											servicio.social@udh.edu.pe
-										</span>
-									</div>
-								</div>
-
-								<div className="landing-contact-info-item">
-									<div
-										className="landing-smart-docs-feature-icon"
-										aria-hidden="true"
-									>
-										<PhoneIcon />
-									</div>
-
-									<div>
-										<div
-											className="landing-service-benefit-title"
-											style={{ fontSize: '1rem' }}
-										>
-											Teléfono
-										</div>
-
-										<span
-											className="landing-contact-info-link"
-										>
-											+51 952 072 469
-										</span>
-									</div>
-								</div>
-
-								<div className="landing-contact-info-item">
-									<div
-										className="landing-smart-docs-feature-icon"
-										aria-hidden="true"
-									>
-										<MapPinIcon />
-									</div>
-
-									<div>
-										<div
-											className="landing-service-benefit-title"
-											style={{ fontSize: '1rem' }}
-										>
-											Ciudad Universitaria
-										</div>
-
-										<p className="landing-hero-description-a">
-											Carretera Central km 2.6
-											<br />
-											Huánuco, Perú
-										</p>
-									</div>
-								</div>
-
-							</div>
+		<section className="ssu-contact" id="contacto-info" aria-labelledby="contact-title">
+			<div className="ssu-contact-inner">
+				<div className="ssu-contact-intro">
+					<div className="landing-program-label">Atención y soporte</div>
+					<h2 id="contact-title">Contáctanos</h2>
+					<p>¿Tienes dudas sobre el servicio social o necesitas ayuda para ingresar a la plataforma? Escríbenos o llámanos.</p>
+					<address className="ssu-contact-channels">
+						<a href="mailto:servicio.social@udh.edu.pe">
+							<span><MailIcon /></span>
+							<div><strong>Correo electrónico</strong>servicio.social@udh.edu.pe</div>
+							<ArrowRightIcon />
+						</a>
+						<a href="tel:+51952072469">
+							<span><PhoneIcon /></span>
+							<div><strong>Teléfono</strong>+51 952 072 469</div>
+							<ArrowRightIcon />
+						</a>
+						<div>
+							<span><MapPinIcon /></span>
+							<div><strong>Ciudad Universitaria</strong>Carretera Central km 2.6, Huánuco, Perú</div>
 						</div>
-
-						{/* FORMULARIO */}
-						<div className="landing-contact-form-wrap">
-
-							<p
-								className="landing-hero-description-a"
-								style={{
-									fontSize: '16px',
-									color: '#0F2F54',
-									fontWeight: 600
-								}}
-							>
-								Si tienes dudas sobre el SSU o el acceso a la plataforma, escríbenos.
-							</p>
-
-							<form
-								className="landing-contact-form"
-								onSubmit={handleSubmit}
-							>
-
-								<div className="landing-contact-field-wrap">
-									<label
-										className="landing-service-benefit-title"
-										style={{ fontSize: '15px' }}
-										htmlFor="contact-name"
-									>
-										Nombre completo
-									</label>
-
-									<input
-										id="contact-name"
-										type="text"
-										name="nombre_completo"
-										value={formData.nombre_completo}
-										onChange={handleChange}
-										placeholder="Tu nombre"
-										className="landing-contact-input"
-										required
-									/>
-								</div>
-
-								<div className="landing-contact-field-wrap">
-									<label
-										className="landing-service-benefit-title"
-										style={{ fontSize: '15px' }}
-										htmlFor="contact-email"
-									>
-										Correo electrónico
-									</label>
-
-									<input
-										id="contact-email"
-										type="email"
-										name="correo_electronico"
-										value={formData.correo_electronico}
-										onChange={handleChange}
-										placeholder="2000000000@udh.edu.pe"
-										className="landing-contact-input"
-										required
-									/>
-								</div>
-
-								<div className="landing-contact-field-wrap">
-									<label
-										className="landing-service-benefit-title"
-										style={{ fontSize: '15px' }}
-										htmlFor="contact-type"
-									>
-										Tipo de usuario
-									</label>
-
-									<select
-										id="contact-type"
-										name="tipo_usuario"
-										value={formData.tipo_usuario}
-										onChange={handleChange}
-										className={`landing-contact-select ${
-											!formData.tipo_usuario ? 'landing-contact-select-placeholder' : ''
-										}`}
-										style={{
-											width: '100%',
-											padding: '0.6rem',
-											borderRadius: '6px',
-											border: '1px solid #e5e7eb'
-										}}
-										required
-									>
-										<option value="">
-											Selecciona...
-										</option>
-
-										<option value="ESTUDIANTE">
-											Estudiante
-										</option>
-
-										<option value="SUPERVISOR">
-											Supervisor
-										</option>
-
-										<option value="ADMINISTRATIVO">
-											Administrativo
-										</option>
-
-										<option value="OTRO">
-											Otro
-										</option>
-									</select>
-								</div>
-
-								<div className="landing-contact-field-wrap">
-									<label
-										className="landing-service-benefit-title"
-										style={{ fontSize: '15px' }}
-										htmlFor="contact-message"
-									>
-										Mensaje
-									</label>
-
-									<textarea
-										id="contact-message"
-										name="mensaje"
-										value={formData.mensaje}
-										onChange={handleChange}
-										rows="5"
-										placeholder="Escribe tu mensaje aquí..."
-										className="landing-contact-textarea"
-										required
-									/>
-								</div>
-
-								<button
-									type="submit"
-									className="landing-contact-submit-btn"
-									disabled={loading}
-								>
-									{loading ? 'Enviando...' : 'Enviar mensaje'}
-								</button>
-
-
-
-							</form>
-						</div>
-
-					</div>
+					</address>
 				</div>
-			</section>
-		</AnimatedSection>
+				<form className="ssu-contact-form" onSubmit={handleSubmit} aria-labelledby="contact-form-title" aria-busy={loading}>
+					<h3 id="contact-form-title">Envíanos un mensaje</h3>
+					<label>
+						Nombre completo
+						<input name="nombre_completo" autoComplete="name" value={formData.nombre_completo}
+							onChange={handleChange} placeholder="Nombres y apellidos" required />
+					</label>
+					<label>
+						Correo electrónico
+						<input type="email" name="correo_electronico" autoComplete="email" value={formData.correo_electronico}
+							onChange={handleChange} placeholder="200000000@udh.edu.pe" required />
+					</label>
+					<label className="ssu-contact-wide">
+						Tipo de usuario
+						<select name="tipo_usuario" value={formData.tipo_usuario} onChange={handleChange} required>
+							<option value="">Selecciona tu perfil</option>
+							<option value="ESTUDIANTE">Estudiante</option>
+							<option value="SUPERVISOR">Supervisor</option>
+							<option value="ADMINISTRATIVO">Administrativo</option>
+							<option value="OTRO">Otro</option>
+						</select>
+					</label>
+					<label className="ssu-contact-wide">
+						Mensaje
+						<textarea name="mensaje" rows={4} value={formData.mensaje} onChange={handleChange}
+							placeholder="Cuéntanos en qué podemos ayudarte" required />
+					</label>
+					<button type="submit" disabled={loading}>
+						{loading ? 'Enviando…' : 'Enviar mensaje'}
+						<ArrowRightIcon width={18} height={18} />
+					</button>
+				</form>
+			</div>
+		</section>
 	);
 }
 

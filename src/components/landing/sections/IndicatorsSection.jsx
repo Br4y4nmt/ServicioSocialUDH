@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import AnimatedSection from '../AnimatedSection';
+import useInView from '../hooks/useInView';
 
 function IndicatorCounter({ value, duration = 1500 }) {
 	const [displayValue, setDisplayValue] = useState(0);
@@ -37,6 +38,8 @@ function IndicatorCounter({ value, duration = 1500 }) {
 }
 
 function IndicatorsSection({ indicators }) {
+	const [gridRef, startCounting] = useInView('0px 0px -50px 0px');
+
 	return (
 		<AnimatedSection>
 			<section className="landing-indicators" id="indicadores" style={{ backgroundImage: "url('/images/estadistica.webp')" }}>
@@ -54,11 +57,11 @@ function IndicatorsSection({ indicators }) {
 						</p>
 					</div>
 
-					<div className="landing-indicators-grid">
+					<div ref={gridRef} className="landing-indicators-grid">
 						{indicators.map((item) => (
 							<div className="landing-indicator-item" style={{ textShadow: '0 1px 8px rgba(0, 0, 0, 0.7), 0 2px 16px rgba(0, 0, 0, 0.4)' }} key={item.label}>
 								<div className="landing-indicator-value" style={{ textShadow: '0 1px 8px rgba(0, 0, 0, 0.7), 0 2px 16px rgba(0, 0, 0, 0.4)' }}>
-									<IndicatorCounter value={item.value} duration={1500} />
+									{startCounting ? <IndicatorCounter value={item.value} /> : 0}
 								</div>
 								<div className="landing-indicator-label" style={{ textShadow: '0 1px 8px rgba(0, 0, 0, 0.7), 0 2px 16px rgba(0, 0, 0, 0.4)' }}>{item.label}</div>
 							</div>
